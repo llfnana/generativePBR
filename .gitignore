@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Outputs
+renders/
+outputs/
+
+# Assets (meshes/textures are user-provided)
+assets/*.glb
+assets/*.gltf
+assets/*.obj
+assets/*.fbx
+assets/*.png
+assets/*.exr
+assets/*.jpg
+assets/*.jpeg
+
+# Blender
+*.blend1
+*.blend2
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.conda/
+venv/

@@ -1,0 +1,98 @@
+project:
+  name: generative_detail_repro
+  seed: 1234
+  device: cuda
+  dtype: float16
+
+paths:
+  asset_path: assets/mesh.glb
+  input_albedo: assets/albedo.png
+  input_roughness: assets/roughness.png
+  input_normal: assets/normal.png
+  render_dir: renders
+  grid_dir: renders/grid
+  diffusion_dir: outputs/diffusion
+  inverse_dir: outputs/inverse
+
+views:
+  resolution: [512, 512]
+  mode: orbit4
+  camera_type: orthographic
+  orthographic_scale_multiplier: 1.25
+  camera_distance_multiplier: 2.5
+  elevation_degrees: 15.0
+  azimuth_degrees: [0, 90, 180, 270]
+  grid_rows: 2
+  grid_cols: 2
+  up_axis: Z
+
+render_buffers:
+  rgb: true
+  normal: true
+  uv: true
+  mask: true
+  depth: true
+  world_pos: true
+  file_format: OPEN_EXR
+
+diffusion:
+  base_model: stable-diffusion-v1-5/stable-diffusion-v1-5
+  controlnet_tile: lllyasviel/control_v11f1e_sd15_tile
+  controlnet_normal: lllyasviel/control_v11p_sd15_normalbae
+  prompt: old rusty scratched material, realistic physically based material details, worn edges, dirt, oxidation, weathered surface, high frequency material texture, photorealistic
+  negative_prompt: deformed shape, changed silhouette, extra parts, broken geometry, new object, blurry, low quality, text, watermark, logo, cartoon, painting, illustration
+  width: 1024
+  height: 1024
+  steps: 30
+  strength: 0.52
+  guidance_scale: 7.0
+  tile_scale: 0.60
+  normal_scale: 0.75
+  control_guidance_start: 0.0
+  control_guidance_end: 1.0
+  scheduler: UniPC
+  enable_vae_tiling: true
+  enable_attention_slicing: true
+  enable_xformers: false
+
+uv_noise:
+  enabled: true
+  uv_noise_resolution: [1024, 1024]
+  samples_per_axis: 2
+  flip_v: true
+  normalize: true
+  seed: 1234
+  background_seed: 5678
+
+attention_bias:
+  enabled: false
+  bias_value: 1.2
+  bias_scale: 1.0
+  world_eps_ratio: 0.005
+  pixel_radius: 1
+  max_dense_tokens: 4096
+  scales: [1, 2, 4]
+  ndc_z_range: zero_to_one
+
+inverse_rendering:
+  texture_resolution: [1024, 1024]
+  iterations: 1000
+  batch_views: 1
+  lr_albedo: 0.02
+  lr_roughness: 0.01
+  lr_height: 0.005
+  optimize_albedo: true
+  optimize_roughness: true
+  optimize_height: true
+  roughness_init: 0.65
+  roughness_min: 0.2
+  roughness_max: 0.95
+  height_strength: 0.05
+  loss_l1: 1.0
+  loss_l2: 0.2
+  tv_albedo: 0.0005
+  tv_roughness: 0.001
+  tv_height: 0.001
+  keep_albedo: 0.05
+  edge_erode_pixels: 4
+  save_every: 100

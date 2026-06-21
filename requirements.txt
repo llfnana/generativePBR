@@ -1,0 +1,26 @@
+# Core runtime
+numpy>=1.24
+pillow>=10.0
+opencv-python>=4.8
+imageio>=2.31
+imageio[ffmpeg]
+tqdm>=4.66
+PyYAML>=6.0
+scipy>=1.10
+
+# AI / diffusion
+# Install torch separately from https://pytorch.org/get-started/locally/ for your CUDA version.
+diffusers>=0.30.0
+transformers>=4.41.0
+accelerate>=0.30.0
+safetensors>=0.4.3
+peft>=0.11.0
+huggingface_hub>=0.23.0
+
+# Differentiable rasterizer
+# Windows may require Visual Studio Build Tools + CUDA toolkit.
+# pip install git+https://github.com/NVlabs/nvdiffrast.git
+
+# Optional speedups
+# xformers; install only if your CUDA/PyTorch build supports it.
+trimesh>=4.0
